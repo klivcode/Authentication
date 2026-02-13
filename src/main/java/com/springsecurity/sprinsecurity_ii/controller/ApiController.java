@@ -25,14 +25,22 @@ public class ApiController {
     }
 
 
+
     @GetMapping("/admin/dash")
+    @PreAuthorize("hasAuthority('READ')") // hasAnyRole('ADMIN','USER')
+
     public String checkAdmin()
     {
         return "Admin Dashboard";
     }
 
     @GetMapping("/user/dash")
+    @PreAuthorize("hasAuthority('READ')")
+//    @PreAuthorize("hasAnyRole('ADMIN','USER')") // for any role
     public String checkUser(){
         return "User Dashboard";
     }
+
+
+
 }

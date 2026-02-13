@@ -26,6 +26,7 @@ import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
     @Autowired
     private JwtAuthFilter  jwtAuthFilter;
@@ -36,12 +37,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
                         .requestMatchers("/login/**").permitAll()
-                                .requestMatchers(HttpMethod.GET,"/admin/**").hasAuthority(Permissions.READ.name())
-                                .requestMatchers(HttpMethod.POST,"/admin/**").hasAuthority(Permissions.WRITE.name())
-                                .requestMatchers(HttpMethod.DELETE,"/admin/**").hasAuthority(Permissions.DELETE.name())
-                                .requestMatchers(HttpMethod.GET,"/user/**").hasAuthority(Permissions.READ.name())
-                        .anyRequest().denyAll()
-//                                .anyRequest().authenticated()
+                                .requestMatchers("/api/user/register").permitAll()
+//                                .requestMatchers(HttpMethod.GET,"/admin/**").hasAuthority(Permissions.READ.name())
+//                                .requestMatchers(HttpMethod.POST,"/admin/**").hasAuthority(Permissions.WRITE.name())
+//                                .requestMatchers(HttpMethod.DELETE,"/admin/**").hasAuthority(Permissions.DELETE.name())
+//                                .requestMatchers(HttpMethod.GET,"/user/**").hasAuthority(Permissions.READ.name())
+//                        .anyRequest().denyAll()
+                                .anyRequest().authenticated()
                 )
 
 
